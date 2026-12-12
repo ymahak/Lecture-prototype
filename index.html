@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FacultyDekho prototype</title>
+<meta name="claude:search" content="A clickable concept prototype of an online lecture marketplace for CA, CS, CMA and CFA students. Visitors browse courses by category and level, filter and search lectures, view faculty profiles, add courses to a cart and complete a simulated test-mode checkout, then see orders in a student dashboard; an admin panel manages faculty, lectures and orders. Bright cobalt and coral design with gradient course thumbnails. Also known as an edtech course marketplace or coaching class store.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: energetic, trustworthy Indian edtech store; clear prices, no clutter.
+   IDEA: a coaching-centre notice board turned into a storefront: every course is a bright index card.
+   PICTURE: a cobalt hero with search and a fan of gradient course cards; the catalog grid itself below.
+   COLOUR and TYPE: white ground, cobalt #2448ff lead, coral #ff6b4a accent, a colour per exam; Plus Jakarta Sans + Inter.
+   LAYOUT: sticky header with search; hero, exam tiles, course grid, faculty; catalog with filter rail; stacks under 860px. */
+:root{color-scheme:light dark;--bg:light-dark(#f5f7fc,#111318);--panel:light-dark(#fff,#1a1d25);--ink:light-dark(#121a2b,#eef1f8);--mute:light-dark(#5a6478,#9ea6b8);--line:light-dark(#e2e7f1,#2a2f3b);--soft:light-dark(#eef2fd,#20242e);--bl:#2448ff;--bl2:light-dark(#1a37d6,#7d93ff);--co:#ff6b4a;--ok:light-dark(#0b7d5a,#52d6a3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:600;white-space:nowrap;text-decoration:none}
+.btn.pri{background:var(--bl);border-color:var(--bl);color:#fff;box-shadow:0 8px 20px -10px #2448ff}
+.btn.co{background:var(--co);border-color:var(--co);color:#fff;box-shadow:0 8px 20px -10px #ff6b4a}
+.btn:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--co);outline-offset:2px}
+input,select,textarea{min-height:44px;font-size:16px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);width:100%}
+textarea{padding:10px 12px;min-height:90px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.hdr{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hin{display:flex;align-items:center;gap:16px;min-height:68px;flex-wrap:wrap;padding-block:8px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 21px "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em}
+.logo em{font-style:normal;color:var(--co)}
+.lm{width:38px;height:38px;border-radius:12px;background:var(--bl);display:grid;place-items:center;flex:none;box-shadow:0 6px 16px -6px #2448ff}
+.hs{flex:1 1 300px;display:flex;max-width:520px}
+.hs input{border-radius:12px 0 0 12px;border-right:0}
+.hs button{border-radius:0 12px 12px 0;min-width:52px;border:1px solid var(--bl);background:var(--bl);color:#fff;cursor:pointer}
+.hn{display:flex;align-items:center;gap:4px;margin-left:auto}
+.hn a,.hn>button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:10px;text-decoration:none;font-weight:600;font-size:15px;border:0;background:none;cursor:pointer}
+.hn a:hover,.hn>button:hover{background:var(--soft)}
+.hn a[aria-current=page]{color:var(--bl2)}
+.badge{min-width:20px;height:20px;border-radius:99px;background:var(--co);color:#fff;font-size:12px;display:inline-grid;place-items:center;padding:0 5px}
+.hn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
+@media(max-width:860px){.hs{order:3;flex-basis:100%;max-width:none}.hn .tx{display:none}.hin{gap:8px 10px}.hn{gap:0}.hn a,.hn>button{padding:0 9px}}
+@media(max-width:400px){.logo{font-size:18px}.lm{width:34px;height:34px}}
+</style>
+<header class="hdr"><div class="wrap hin">
+  <a class="logo" href="#home"><span class="lm" style="margin-right:0"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" fill="none" stroke="#fff" stroke-width="2"/><path d="M10.2 9.2v5.6l4.6-2.8z" fill="#ffd23f"/></svg></span><span>Faculty<em>Dekho</em></span></a>
+  <form class="hs" data-form="search" role="search"><input id="hq" type="search" placeholder="Search courses, subjects or faculty" aria-label="Search"><button aria-label="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button></form>
+  <nav class="hn" aria-label="Main">
+    <a href="#browse" data-v="browse"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M10 8.5v5l4-2.5z"/></svg><span class="tx">Courses</span></a>
+    <a href="#faculty" data-v="faculty"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.3-6 8-6s7 2 8 6"/></svg><span class="tx">Faculty</span></a>
+    <a href="#cart" data-v="cart" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M3 4h2.5l2.2 11h10.6L21 7.5H6.5"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span class="badge" id="cc">0</span></a>
+    <button type="button" data-act="account" id="acct"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.3-6 8-6s7 2 8 6"/></svg><span class="tx" id="acctx">Log in</span></button>
+  </nav>
+</div></header>
+
+<style>
+.hero{background:radial-gradient(60% 80% at 100% 0%,#ff6b4a55,transparent 60%),radial-gradient(50% 70% at 0% 100%,#5b7bff,transparent 70%),var(--bl);color:#fff;overflow:hidden}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;align-items:center;padding-block:clamp(36px,5vw,72px)}
+.hero h1{font-size:clamp(34px,4.6vw,54px);font-weight:800;letter-spacing:-.02em}
+.hero h1 span{color:#ffd23f}
+.hero p{font-size:18px;color:#dfe5ff;max-width:46ch;margin:14px 0 24px}
+.bigs{display:flex;background:#fff;border-radius:16px;padding:6px;max-width:540px;box-shadow:0 20px 40px -18px #000a}
+.bigs input{border:0;color:#121a2b;background:transparent}.bigs .btn{flex:none}
+.qk{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.qk button{min-height:38px;padding:0 14px;border-radius:99px;border:1px solid #ffffff55;background:#ffffff1a;color:#fff;cursor:pointer;font-weight:600;font-size:14px}
+.qk button:hover{background:#ffffff33}
+.fan{position:relative;height:380px}
+.fan .card{position:absolute;width:min(270px,62%);box-shadow:0 30px 60px -24px #0009;pointer-events:auto}
+.fan .card:nth-child(1){left:4%;top:12%;transform:rotate(-7deg)}
+.fan .card:nth-child(2){left:32%;top:0;transform:rotate(3deg);z-index:2}
+.fan .card:nth-child(3){right:0;top:22%;transform:rotate(9deg)}
+.trust{display:flex;flex-wrap:wrap;gap:22px;margin-top:26px;font-size:14px;color:#dfe5ff}
+.trust b{display:block;color:#fff;font:700 20px "Plus Jakarta Sans",sans-serif}
+@media(max-width:860px){.hgrid{grid-template-columns:1fr}.fan{height:300px}}
+@media(max-width:520px){.fan{display:none}}
+</style>
+
+<style>
+.sec{padding-block:clamp(32px,4vw,56px)}
+.sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:20px}
+.sh h2{font-size:clamp(24px,2.6vw,32px);font-weight:800}.sh p{margin:6px 0 0;color:var(--mute)}
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.cat{border-radius:20px;padding:20px;color:#fff;position:relative;overflow:hidden;min-height:190px;display:flex;flex-direction:column}
+.cat h3{font-size:30px;font-weight:800}.cat p{margin:4px 0 14px;color:#ffffffd9;font-size:14px}
+.cat .lv{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.cat .lv button{min-height:36px;padding:0 12px;border-radius:99px;border:0;background:#ffffff2e;color:#fff;font-weight:600;font-size:14px;cursor:pointer}
+.cat .lv button:hover{background:#ffffff4d}
+.cat::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:#ffffff1f}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px}
+.card{color:var(--ink);display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 18px 36px -20px #121a2b66}
+.th{position:relative;aspect-ratio:16/9;padding:14px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.th::after{content:"";position:absolute;right:-20px;bottom:-40px;width:130px;height:130px;border-radius:50%;background:#ffffff1f}
+.th .tag{align-self:flex-start;background:#ffffff33;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700}
+.th b{font:800 clamp(21px,2.1vw,27px)/1.1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.01em;position:relative;z-index:1;padding-right:52px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.det .th b{font-size:clamp(34px,5vw,56px);white-space:normal}
+.th .play{position:absolute;right:14px;bottom:14px;width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;z-index:1}
+.cb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cb h3{font-size:16px;font-weight:700;line-height:1.3}
+.fac{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
+.av{width:30px;height:30px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font:700 12px Inter,sans-serif;flex:none}
+.meta{font-size:13px;color:var(--mute)}
+.pr{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;margin-top:auto}
+.pr b{font:800 20px "Plus Jakarta Sans",sans-serif;white-space:nowrap}.pr s{color:var(--mute);font-size:14px;white-space:nowrap}
+.off{color:var(--ok);font-weight:700;font-size:13px;white-space:nowrap}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+.step i{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--soft);color:var(--bl2);font:800 18px "Plus Jakarta Sans",sans-serif;font-style:normal;margin-bottom:12px}
+.step h3{font-size:18px}.step p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:16px}
+.fcard{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;text-decoration:none;display:flex;flex-direction:column;gap:6px;transition:transform .2s}
+.fcard:hover{transform:translateY(-3px)}
+.fcard .av{width:56px;height:56px;font-size:18px;margin-bottom:6px}
+.fcard .av{color:#fff}.fcard b{font:700 17px "Plus Jakarta Sans",sans-serif}.fcard span{color:var(--mute);font-size:14px}
+.band{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,36px);display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+.band h2{font-size:clamp(22px,2.4vw,30px);font-weight:800}.band p{margin:6px 0 0;color:var(--mute)}
+.note{color:var(--mute);font-size:13px}
+@media(max-width:960px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:1fr}}
+@media(max-width:480px){.cats{grid-template-columns:1fr}}
+</style>
+
+<style>
+.bro{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;align-items:start}
+.rail{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;position:sticky;top:90px;display:grid;gap:14px}
+.rail label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.rail h3{font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:38px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--panel);font-weight:600;font-size:14px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--bl);border-color:var(--bl);color:#fff}
+.rhead{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:16px}
+.rhead select{width:auto}
+.empty{padding:40px;text-align:center;color:var(--mute);background:var(--panel);border:1px dashed var(--line);border-radius:18px}
+@media(max-width:860px){.bro{grid-template-columns:1fr}.rail{position:static}}
+.det{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;align-items:start}
+.det .th{border-radius:20px;aspect-ratio:21/9}
+.det h1{font-size:clamp(26px,3vw,38px);font-weight:800;margin:18px 0 10px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.pills span{background:var(--soft);border-radius:99px;padding:4px 12px;font-size:14px;font-weight:600}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;position:sticky;top:90px;display:grid;gap:12px;box-shadow:0 20px 40px -28px #121a2b55}
+.box .pr b{font-size:32px}
+.inc{display:grid;gap:8px;padding:0;margin:0;list-style:none;font-size:15px}
+.inc li::before{content:"✓";color:var(--ok);font-weight:800;margin-right:10px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.panel h2{font-size:20px;font-weight:700;margin-bottom:12px}
+@media(max-width:900px){.det{grid-template-columns:1fr}.box{position:static}}
+.crow{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.crow .th{aspect-ratio:16/10;border-radius:12px;padding:8px}.crow .th b{font-size:18px}.crow .th .play,.crow .th .tag{display:none}
+.sum{display:grid;gap:8px;font-variant-numeric:tabular-nums}.sum div{display:flex;justify-content:space-between;gap:10px}
+.sum .t{font:800 22px "Plus Jakarta Sans",sans-serif;border-top:1px solid var(--line);padding-top:10px}
+@media(max-width:560px){.crow{grid-template-columns:80px minmax(0,1fr)}.crow>:last-child{grid-column:2}}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;font-weight:600;color:var(--mute);padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.link{background:none;border:0;color:var(--bl2);font-weight:600;cursor:pointer;min-height:36px;padding:0 6px;border-radius:8px}
+.link.red{color:light-dark(#c4321a,#ff8a70)}
+.st{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:700;white-space:nowrap}
+.st.ok{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.st.off2{background:var(--soft);color:var(--mute)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:16px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.kpi small{color:var(--mute);font-size:14px}.kpi b{display:block;font:800 clamp(22px,2.4vw,28px) "Plus Jakarta Sans",sans-serif;white-space:nowrap}
+.kpi.hi{background:var(--bl);border-color:var(--bl);color:#fff}.kpi.hi small{color:#dfe5ff}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;background:var(--soft);padding:4px;border-radius:14px;margin-bottom:16px;width:fit-content;max-width:100%}
+.tabs button{min-height:40px;padding:0 16px;border-radius:10px;border:0;background:none;font-weight:600;cursor:pointer;color:var(--mute)}
+.tabs button[aria-pressed=true]{background:var(--panel);color:var(--ink);box-shadow:0 2px 8px -3px #121a2b44}
+.rows{display:grid;gap:12px}.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;font-size:15px}
+.row .bar{grid-column:1/-1;height:10px;border-radius:6px;background:var(--soft);overflow:hidden}.row .bar i{display:block;height:100%;border-radius:6px}
+.row b{white-space:nowrap}
+@media(max-width:860px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}@media(max-width:860px){.g2{grid-template-columns:1fr}}
+</style>
+<main id="main"></main>
+
+<style>
+.ft{border-top:1px solid var(--line);margin-top:24px;padding-block:28px;color:var(--mute);font-size:14px}
+.ft .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+.back{position:fixed;inset:0;z-index:40;background:#0b1020b0;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:grid;place-items:center;padding:16px}
+.back[hidden]{display:none}
+.sheet{width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--panel);border-radius:22px;padding:24px;box-shadow:0 40px 90px -20px #000a;animation:pop .25s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}}
+.sheet h2{font-size:23px;font-weight:800;margin-bottom:6px}
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px;margin-top:14px}
+.fg label{display:grid;gap:6px;font-size:14px;font-weight:600}.fg .full{grid-column:1/-1}
+.acts{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:20px}
+.err{color:light-dark(#c4321a,#ff8a70);font-size:14px;min-height:20px;margin-top:8px}
+.hint{font-size:13px;background:var(--soft);border-radius:12px;padding:10px 12px;color:var(--mute);margin-top:12px}
+.pay{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.pay .ph{background:linear-gradient(135deg,#121a2b,#2a3350);color:#fff;padding:16px 18px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.pay .ph small{color:#c4cbe0}
+.pm{display:grid;gap:8px;padding:16px}
+.pm label{display:flex;align-items:center;gap:12px;min-height:50px;padding:0 14px;border:1px solid var(--line);border-radius:12px;cursor:pointer;font-weight:600}
+.pm input{width:18px;min-height:18px;accent-color:var(--bl)}
+.pm label:has(input:checked){border-color:var(--bl);background:var(--soft)}
+.spin{width:44px;height:44px;border-radius:50%;border:4px solid var(--soft);border-top-color:var(--bl);animation:sp 1s linear infinite;margin:20px auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+.okc{width:72px;height:72px;border-radius:50%;background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok);display:grid;place-items:center;margin:4px auto 14px;font-size:36px;font-weight:800}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#121a2b;color:#fff;padding:12px 18px;border-radius:14px;z-index:60;box-shadow:0 14px 34px #0006;font-size:15px;animation:pop .25s ease-out}
+.toast[hidden]{display:none}
+@media(max-width:560px){.fg{grid-template-columns:1fr}}
+</style>
+<footer class="ft"><div class="wrap"><span>FacultyDekho · concept prototype by Mahak Yadav · <a href="https://github.com/ymahak">github.com/ymahak</a></span><span>Sample faculty, courses and prices. Payments are simulated (no real transactions).</span></div></footer>
+<div class="back" id="modal" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+{
+const KEY='facultydekho-demo-v1';
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const money=n=>{try{return '₹'+Math.round(n).toLocaleString('en-IN')}catch(e){return '₹'+Math.round(n)}};
+const dfmt=s=>{try{return parse(s).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}catch(e){return s}};
+const TODAY=new Date();TODAY.setHours(0,0,0,0);
+const CATS={CA:{levels:['Foundation','Inter','Final'],name:'Chartered Accountancy',g:'linear-gradient(135deg,#2448ff,#6a86ff)',c:'#2448ff'},CS:{levels:['Executive','Professional'],name:'Company Secretary',g:'linear-gradient(135deg,#f0532f,#ff9a6b)',c:'#ff6b4a'},CMA:{levels:['Foundation','Inter','Final'],name:'Cost & Management Accounting',g:'linear-gradient(135deg,#0b8a78,#36c4aa)',c:'#0e9f8a'},CFA:{levels:['Level 1','Level 2','Level 3'],name:'Chartered Financial Analyst',g:'linear-gradient(135deg,#7a4fd6,#a98bff)',c:'#7a4fd6'}};
+const AVC=['#2448ff','#ff6b4a','#0e9f8a','#7a4fd6','#d9468a','#1c8fd1','#c27a00','#3b5bdb'];
+const avc=s=>AVC[[...String(s)].reduce((a,c)=>a+c.charCodeAt(0),0)%AVC.length];
+const ini=s=>String(s).replace(/^(CA|CS|CMA|CFA|Dr\.?)\s+/,'').split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+const av=n=>`<span class="av" style="background:${avc(n)}">${esc(ini(n))}</span>`;
+const PLAY='<svg width="16" height="16" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="#121a2b"/></svg>';
+
+function seed(){
+  const fac=[
+    ['f1','CA Rohan Mehta','CA','Advanced Accounting, Financial Reporting',14,'Known for exam-oriented accounting classes with step-by-step question practice and quick revision charts.'],
+    ['f2','CA Nidhi Agarwal','CA','Taxation (GST & Income Tax)',11,'Simplifies direct and indirect tax with case studies, amendments summaries and memory tables.'],
+    ['f3','CA Arjun Iyer','CA','Audit & Assurance, Ethics',9,'Teaches audit through real-world examples, standards on auditing and answer-writing practice.'],
+    ['f4','CS Ananya Kulkarni','CS','Company Law, Corporate Governance',12,'Covers Companies Act provisions with flowcharts, case laws and section-wise revision notes.'],
+    ['f5','CS Farhan Qureshi','CS','Securities Laws, Capital Markets',8,'Explains SEBI regulations and capital market practice with current examples.'],
+    ['f6','CMA Vivek Narayan','CMA','Cost Accounting, Strategic Cost Management',15,'Focuses on concept clarity in costing with plenty of numerical practice.'],
+    ['f7','CFA Sneha Bhatia','CFA','Ethics, Portfolio Management',10,'Charterholder who teaches CFA ethics and portfolio topics with item-set practice.'],
+    ['f8','CFA Kabir Sethi','CFA','Quantitative Methods, Fixed Income',7,'Breaks down quant and fixed income with calculator drills and formula sheets.']
+  ].map(f=>({id:f[0],name:f[1],cat:f[2],subjects:f[3],exp:f[4],bio:f[5]}));
+  const L=[
+    ['l1','Advanced Accounting – Full Course','CA','Inter','Adv. Accounting','f1',7999,11999,180,120,'Hinglish'],
+    ['l2','Taxation: GST & Income Tax Regular Batch','CA','Inter','Taxation','f2',8999,13499,210,140,'Hindi'],
+    ['l3','Audit & Ethics – Fast Track','CA','Inter','Audit','f3',4499,6999,80,52,'English'],
+    ['l4','Financial Reporting – Final Full Course','CA','Final','FR','f1',9999,14999,230,150,'Hinglish'],
+    ['l5','Direct Tax Laws & International Taxation','CA','Final','DT','f2',10499,15999,250,165,'Hindi'],
+    ['l6','Principles & Practice of Accounting','CA','Foundation','Accounts','f1',3999,5999,110,80,'Hinglish'],
+    ['l7','Company Law & Practice','CS','Executive','Company Law','f4',5999,8999,140,96,'English'],
+    ['l8','Corporate Governance & Ethics','CS','Professional','Governance','f4',6499,9499,120,84,'English'],
+    ['l9','Securities Laws & Capital Markets','CS','Executive','Securities','f5',4999,7499,100,70,'Hinglish'],
+    ['l10','Cost Accounting – Regular Batch','CMA','Inter','Costing','f6',5499,7999,150,100,'Hindi'],
+    ['l11','Strategic Cost Management','CMA','Final','SCM','f6',6999,9999,130,88,'Hinglish'],
+    ['l12','Fundamentals of Business Mathematics','CMA','Foundation','Maths','f6',2999,4499,70,50,'Hindi'],
+    ['l13','CFA Level 1 – Ethics & Professional Standards','CFA','Level 1','Ethics','f7',7499,10999,60,40,'English'],
+    ['l14','CFA Level 1 – Quantitative Methods','CFA','Level 1','Quant','f8',6999,9999,55,38,'English'],
+    ['l15','CFA Level 2 – Fixed Income Masterclass','CFA','Level 2','Fixed Income','f8',8499,12499,65,44,'English'],
+    ['l16','CFA Level 3 – Portfolio Management','CFA','Level 3','Portfolio','f7',11999,16999,90,60,'English']
+  ];
+  const sold=[340,410,190,260,220,300,150,90,120,170,80,140,110,130,60,40];
+  const lectures=L.map((l,i)=>({id:l[0],title:l[1],cat:l[2],level:l[3],abbr:l[4],fid:l[5],price:l[6],mrp:l[7],hours:l[8],count:l[9],lang:l[10],validity:12,attempt:l[2]==='CFA'?'2027 exam window':'May / Nov 2027',pub:true,sold:sold[i],desc:`Complete ${l[2]} ${l[3]} ${l[4]} coverage with concept lectures, question practice and revision sessions. Includes downloadable notes and doubt support from the faculty.`}));
+  let r=11;const rnd=()=>(r=(r*16807)%2147483647)/2147483647;
+  const names=['Aditi Sharma','Rahul Verma','Pooja Nair','Karan Malhotra','Sneha Reddy','Vikram Joshi','Isha Gupta','Aman Khanna'];
+  const orders=[];
+  for(let i=0;i<14;i++){const d=new Date(TODAY);d.setDate(d.getDate()-Math.floor(rnd()*28));const n=names[Math.floor(rnd()*names.length)];const l=lectures[Math.floor(rnd()*lectures.length)];orders.push({id:'',date:ymd(d),name:n,email:n.toLowerCase().replace(/\s+/,'.')+'@example.com',items:[l.id],amount:l.price,pay:'pay_demo_'+Math.floor(rnd()*1e10).toString(36)})}
+  orders.sort((a,b)=>a.date.localeCompare(b.date)).forEach((o,i)=>o.id='FD-'+(1001+i));
+  return {faculty:fac,lectures,orders,cart:[],user:null,admin:false};
+}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!S||!S.lectures)S=seed();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const F={cat:'',level:'',lang:'',q:'',max:0,sort:'pop'};let ATAB='overview';
+const fac=id=>S.faculty.find(f=>f.id===id)||{name:'Faculty',cat:'CA'};
+const lec=id=>S.lectures.find(l=>l.id===id);
+const pubL=()=>S.lectures.filter(l=>l.pub);
+const offp=l=>l.mrp>l.price?Math.round((1-l.price/l.mrp)*100):0;
+const owned=()=>S.user?new Set(S.orders.filter(o=>o.email===S.user.email).flatMap(o=>o.items)):new Set();
+function toast(t){const el=$('#toast');el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,2400)}
+function open(h){$('#sheet').innerHTML=h;$('#modal').hidden=false;const f=$('#sheet').querySelector('input:not([type=radio]),select,button');f&&f.focus()}
+function close(){$('#modal').hidden=true;pending=null}
+let pending=null;
+
+const thumb=l=>`<div class="th" style="background:${CATS[l.cat].g}"><span class="tag">${esc(l.cat)} ${esc(l.level)}</span><b>${esc(l.abbr)}</b><span class="play">${PLAY}</span></div>`;
+const card=l=>{const f=fac(l.fid),o=offp(l);return `<a class="card" href="#lecture-${esc(l.id)}">${thumb(l)}<div class="cb"><h3>${esc(l.title)}</h3><div class="fac">${av(f.name)}${esc(f.name)}</div><div class="meta">${l.hours} hrs · ${l.count} lectures · ${esc(l.lang)}</div><div class="pr"><b>${money(l.price)}</b>${o?`<s>${money(l.mrp)}</s><span class="off">${o}% off</span>`:''}</div></div></a>`};
+const fcard=f=>`<a class="fcard" href="#faculty-${esc(f.id)}">${av(f.name).replace('class="av"','class="av"')}<b>${esc(f.name)}</b><span>${esc(f.subjects)}</span><span>${f.exp} years teaching · ${S.lectures.filter(l=>l.fid===f.id&&l.pub).length} courses</span></a>`;
+
+const V={};
+V.home=()=>{
+  const top=[...pubL()].sort((a,b)=>b.sold-a.sold);
+  return `<section class="hero"><div class="wrap hgrid"><div>
+    <h1>Learn from India's top <span>CA, CS, CMA &amp; CFA</span> faculty.</h1>
+    <p>Compare faculty, pick the right course for your attempt and buy securely in minutes.</p>
+    <form class="bigs" data-form="search2" role="search"><input id="bq" type="search" placeholder="Try “Taxation” or “CA Inter”" aria-label="Search courses"><button class="btn co">Search</button></form>
+    <div class="qk">${['CA Inter','CA Final','CS Executive','CMA Inter','CFA Level 1'].map(x=>{const [c,...lv]=x.split(' ');return `<button type="button" data-act="cat" data-cat="${c}" data-level="${esc(lv.join(' '))}">${esc(x)}</button>`}).join('')}</div>
+    <div class="trust"><div><b>${S.faculty.length}</b>Expert faculty</div><div><b>${pubL().length}</b>Courses</div><div><b>4</b>Professional exams</div></div>
+  </div><div class="fan" aria-hidden="true">${top.slice(0,3).map(card).join('')}</div></div></section>
+  <section class="sec wrap"><div class="sh"><div><h2>Choose your exam</h2><p>Pick a course and level to see every matching course.</p></div></div>
+    <div class="cats">${Object.entries(CATS).map(([k,c])=>`<div class="cat" style="background:${c.g}"><h3>${k}</h3><p>${esc(c.name)} · ${pubL().filter(l=>l.cat===k).length} courses</p><div class="lv">${c.levels.map(lv=>`<button type="button" data-act="cat" data-cat="${k}" data-level="${esc(lv)}">${esc(lv)}</button>`).join('')}</div></div>`).join('')}</div></section>
+  <section class="sec wrap" style="padding-top:0"><div class="sh"><div><h2>Trending courses</h2><p>Most bought by students this month.</p></div><a class="btn" href="#browse">View all courses →</a></div><div class="grid">${top.slice(0,8).map(card).join('')}</div></section>
+  <section class="sec wrap" style="padding-top:0"><div class="sh"><div><h2>Meet the faculty</h2><p>See profiles, subjects and every course each teacher offers.</p></div><a class="btn" href="#faculty">All faculty →</a></div><div class="fgrid">${S.faculty.slice(0,4).map(fcard).join('')}</div></section>
+  <section class="sec wrap" style="padding-top:0"><div class="sh"><h2>How it works</h2></div><div class="steps">
+    <div class="step"><i>1</i><h3>Compare &amp; choose</h3><p>Filter by course, level, language and price, then compare faculty side by side.</p></div>
+    <div class="step"><i>2</i><h3>Pay securely</h3><p>Checkout with UPI, cards or netbanking through Razorpay, with instant payment confirmation.</p></div>
+    <div class="step"><i>3</i><h3>Start learning</h3><p>Your order appears in your dashboard and the faculty shares access details.</p></div></div></section>
+  <section class="wrap" style="padding-bottom:20px"><div class="band"><div><h2>Are you a faculty member?</h2><p>List your lectures on FacultyDekho and reach students across India.</p></div><button class="btn pri" data-act="teach">Apply to teach</button></div></section>`;
+};
+V.browse=()=>{
+  const q=F.q.toLowerCase();
+  let list=pubL().filter(l=>(!F.cat||l.cat===F.cat)&&(!F.level||l.level===F.level)&&(!F.lang||l.lang===F.lang)&&(!F.max||l.price<=F.max)&&(!q||[l.title,l.abbr,l.cat,l.level,fac(l.fid).name].join(' ').toLowerCase().includes(q)));
+  list.sort(F.sort==='low'?(a,b)=>a.price-b.price:F.sort==='high'?(a,b)=>b.price-a.price:(a,b)=>b.sold-a.sold);
+  const chip=(k,v,l)=>`<button type="button" data-act="f" data-k="${k}" data-val="${esc(v)}" aria-pressed="${F[k]===v}">${esc(l)}</button>`;
+  return `<section class="sec wrap"><div class="bro"><aside class="rail" aria-label="Filters"><h3>Filters</h3>
+    <div><div class="note" style="margin-bottom:6px;font-weight:600;color:var(--ink)">Course</div><div class="chips">${chip('cat','','All')}${Object.keys(CATS).map(k=>chip('cat',k,k)).join('')}</div></div>
+    ${F.cat?`<div><div class="note" style="margin-bottom:6px;font-weight:600;color:var(--ink)">Level</div><div class="chips">${chip('level','','All')}${CATS[F.cat].levels.map(v=>chip('level',v,v)).join('')}</div></div>`:''}
+    <label>Language<select id="flang"><option value="">Any language</option>${['Hindi','English','Hinglish'].map(x=>`<option${F.lang===x?' selected':''}>${x}</option>`).join('')}</select></label>
+    <label>Max price<select id="fmax"><option value="0">Any price</option>${[4000,6000,8000,10000].map(x=>`<option value="${x}"${F.max===x?' selected':''}>Up to ${money(x)}</option>`).join('')}</select></label>
+    <button class="btn" data-act="clear">Clear filters</button></aside>
+    <div><div class="rhead"><div><h2 style="font-size:26px;font-weight:800">${F.cat?esc(F.cat+' '+(F.level||'courses')):'All courses'}</h2><div class="note">${list.length} course${list.length===1?'':'s'}${F.q?` matching “${esc(F.q)}”`:''}</div></div>
+    <select id="fsort" aria-label="Sort"><option value="pop">Most popular</option><option value="low"${F.sort==='low'?' selected':''}>Price: low to high</option><option value="high"${F.sort==='high'?' selected':''}>Price: high to low</option></select></div>
+    ${list.length?`<div class="grid">${list.map(card).join('')}</div>`:'<div class="empty">No courses match these filters. Try clearing a filter.</div>'}</div></div></section>`;
+};
+V.lecture=id=>{
+  const l=lec(id);if(!l)return V.browse();const f=fac(l.fid),o=offp(l),own=owned().has(l.id),inC=S.cart.includes(l.id);
+  const more=pubL().filter(x=>x.id!==l.id&&(x.fid===l.fid||x.cat===l.cat)).slice(0,4);
+  return `<section class="sec wrap"><div class="det"><div>${thumb(l)}
+    <h1>${esc(l.title)}</h1><a class="fac" href="#faculty-${esc(f.id)}" style="text-decoration:none">${av(f.name)}<span>by <b style="color:var(--ink)">${esc(f.name)}</b></span></a>
+    <div class="pills"><span>${esc(l.cat)} ${esc(l.level)}</span><span>${l.hours} hours</span><span>${l.count} lectures</span><span>${esc(l.lang)}</span><span>For ${esc(l.attempt)}</span></div>
+    <div class="panel" style="margin-top:8px"><h2>About this course</h2><p style="margin:0">${esc(l.desc)}</p></div>
+    <div class="panel" style="margin-top:16px"><h2>What's included</h2><ul class="inc"><li>${l.count} recorded lectures (${l.hours} hours)</li><li>Downloadable notes and question bank</li><li>Doubt support from the faculty</li><li>${l.validity} months validity</li><li>Order confirmation and invoice by email</li></ul></div>
+    <div class="panel" style="margin-top:16px"><h2>About the faculty</h2><div class="fac" style="margin-bottom:8px">${av(f.name)}<b style="color:var(--ink)">${esc(f.name)}</b> · ${f.exp} years teaching</div><p style="margin:0">${esc(f.bio)}</p></div>
+  </div><aside class="box"><div class="pr"><b>${money(l.price)}</b>${o?`<s>${money(l.mrp)}</s><span class="off">${o}% off</span>`:''}</div><div class="note">Price includes GST · ${l.validity} months access</div>
+    ${own?`<span class="st ok" style="justify-self:start">✓ You own this course</span><a class="btn pri" href="#dashboard">Go to my dashboard</a>`:`<button class="btn co" data-act="buy" data-id="${esc(l.id)}">Buy now</button><button class="btn" data-act="addcart" data-id="${esc(l.id)}">${inC?'In cart · view cart':'Add to cart'}</button>`}
+    <ul class="inc" style="margin-top:6px"><li>Secure Razorpay checkout</li><li>UPI, cards &amp; netbanking</li></ul></aside></div>
+  ${more.length?`<div class="sh" style="margin-top:40px"><h2>You may also like</h2></div><div class="grid">${more.map(card).join('')}</div>`:''}</section>`;
+};
+V.faculty=id=>{
+  if(id){const f=S.faculty.find(x=>x.id===id);if(f){const ls=pubL().filter(l=>l.fid===f.id);
+    return `<section class="sec wrap"><div class="band" style="justify-content:flex-start"><span class="av" style="width:84px;height:84px;font-size:28px;background:${avc(f.name)}">${esc(ini(f.name))}</span><div><h1 style="font-size:clamp(26px,3vw,36px);font-weight:800">${esc(f.name)}</h1><p>${esc(CATS[f.cat]?CATS[f.cat].name:'')} · ${esc(f.subjects)} · ${f.exp} years teaching</p><p style="color:var(--ink);max-width:70ch">${esc(f.bio)}</p></div></div>
+    <div class="sh" style="margin-top:32px"><h2>Courses by ${esc(f.name)}</h2></div>${ls.length?`<div class="grid">${ls.map(card).join('')}</div>`:'<div class="empty">No published courses yet.</div>'}</section>`}}
+  return `<section class="sec wrap"><div class="sh"><div><h2>All faculty</h2><p>${S.faculty.length} teachers across CA, CS, CMA and CFA.</p></div></div><div class="fgrid">${S.faculty.map(fcard).join('')}</div></section>`;
+};
+V.cart=()=>{
+  const items=S.cart.map(lec).filter(Boolean),tot=items.reduce((s,l)=>s+l.price,0),mrp=items.reduce((s,l)=>s+l.mrp,0);
+  if(!items.length)return `<section class="sec wrap"><div class="empty"><h2 style="font-size:24px;margin-bottom:8px;color:var(--ink)">Your cart is empty</h2><p>Browse courses and add the ones you need for your attempt.</p><a class="btn pri" href="#browse">Browse courses</a></div></section>`;
+  return `<section class="sec wrap"><div class="sh"><h2>Your cart</h2></div><div class="det"><div class="panel">${items.map(l=>`<div class="crow">${thumb(l)}<div><b>${esc(l.title)}</b><div class="note">${esc(fac(l.fid).name)} · ${esc(l.lang)}</div><button class="link red" data-act="rm" data-id="${esc(l.id)}">Remove</button></div><div class="num"><b>${money(l.price)}</b><div class="note"><s>${money(l.mrp)}</s></div></div></div>`).join('')}</div>
+  <aside class="box"><h2 style="font-size:20px">Order summary</h2><div class="sum"><div><span>Price (${items.length} item${items.length>1?'s':''})</span><span>${money(mrp)}</span></div><div><span>Discount</span><span style="color:var(--ok)">− ${money(mrp-tot)}</span></div><div class="t"><span>Total</span><span>${money(tot)}</span></div></div><div class="note">Prices include GST.</div><button class="btn co" data-act="checkout">Proceed to pay ${money(tot)}</button></aside></div></section>`;
+};
+V.dashboard=()=>{
+  if(!S.user)return `<section class="sec wrap"><div class="empty"><h2 style="font-size:24px;margin-bottom:8px;color:var(--ink)">Log in to see your dashboard</h2><p>Your purchased courses and order history live here.</p><button class="btn pri" data-act="login">Log in</button></div></section>`;
+  const os=S.orders.filter(o=>o.email===S.user.email).sort((a,b)=>b.id.localeCompare(a.id)),mine=[...owned()].map(lec).filter(Boolean);
+  return `<section class="sec wrap"><div class="sh"><div><h2>Hi ${esc(S.user.name.split(' ')[0])} 👋</h2><p>${mine.length} course${mine.length===1?'':'s'} · ${os.length} order${os.length===1?'':'s'}</p></div><a class="btn" href="#browse">Browse more courses</a></div>
+  <h2 style="font-size:20px;margin-bottom:14px">My courses</h2>${mine.length?`<div class="grid">${mine.map(l=>card(l).replace(/<div class="pr">[\s\S]*?<\/div><\/div><\/a>$/,'<span class="st ok">✓ Purchased · access via faculty</span></div></a>')).join('')}</div>`:'<div class="empty">No courses yet. Your purchases will show here.</div>'}
+  <div class="panel" style="margin-top:24px"><h2>Order history</h2>${os.length?`<div class="scroll"><table class="stack"><thead><tr><th>Order</th><th>Date</th><th>Courses</th><th class="num">Amount</th><th>Payment</th><th>Payment ID</th></tr></thead><tbody>${os.map(o=>`<tr><td><b>${esc(o.id)}</b></td><td style="white-space:nowrap">${esc(dfmt(o.date))}</td><td>${o.items.map(i=>esc((lec(i)||{}).title||'Course')).join(', ')}</td><td class="num">${money(o.amount)}</td><td><span class="st ok">Paid</span></td><td><code>${esc(o.pay)}</code></td></tr>`).join('')}</tbody></table></div>`:'<div class="note">No orders yet.</div>'}</div></section>`;
+};
+V.admin=()=>{
+  if(!S.admin)return `<section class="sec wrap"><div class="empty"><h2 style="font-size:24px;margin-bottom:8px;color:var(--ink)">Admin access only</h2><p>Log in with the admin demo account to manage faculty, courses and orders.</p><button class="btn pri" data-act="login" data-role="admin">Admin log in</button></div></section>`;
+  const rev=S.orders.reduce((s,o)=>s+o.amount,0),stu=new Set(S.orders.map(o=>o.email)).size;
+  const byC={};for(const o of S.orders)for(const i of o.items){const l=lec(i);if(l)byC[l.cat]=(byC[l.cat]||0)+l.price}
+  const mx=Math.max(1,...Object.values(byC));
+  const tb=(k,l)=>`<button type="button" data-act="atab" data-val="${k}" aria-pressed="${ATAB===k}">${l}</button>`;
+  let body='';
+  if(ATAB==='overview')body=`<div class="kpis"><div class="kpi hi"><small>Total revenue</small><b>${money(rev)}</b></div><div class="kpi"><small>Orders</small><b>${S.orders.length}</b></div><div class="kpi"><small>Students</small><b>${stu}</b></div><div class="kpi"><small>Published courses</small><b>${pubL().length}</b></div></div>
+    <div class="g2"><div class="panel"><h2>Revenue by course</h2><div class="rows">${Object.keys(CATS).map(k=>`<div class="row"><span>${k} · ${esc(CATS[k].name)}</span><b>${money(byC[k]||0)}</b><div class="bar"><i style="width:${(byC[k]||0)/mx*100}%;background:${CATS[k].g}"></i></div></div>`).join('')}</div></div>
+    <div class="panel"><h2>Latest orders</h2>${ordersTable(S.orders.slice(-5).reverse())}</div></div>`;
+  else if(ATAB==='lectures')body=`<div class="panel"><div class="rhead"><h2 style="margin:0">Courses (${S.lectures.length})</h2><button class="btn pri" data-act="addlec">+ Add course</button></div><div class="scroll"><table class="stack"><thead><tr><th>Course</th><th>Exam</th><th>Faculty</th><th class="num">Price</th><th>Status</th><th></th></tr></thead><tbody>${S.lectures.map(l=>`<tr><td><b>${esc(l.title)}</b></td><td style="white-space:nowrap">${esc(l.cat)} ${esc(l.level)}</td><td>${esc(fac(l.fid).name)}</td><td class="num">${money(l.price)}</td><td>${l.pub?'<span class="st ok">Published</span>':'<span class="st off2">Hidden</span>'}</td><td class="num"><button class="link" data-act="editlec" data-id="${esc(l.id)}">Edit</button><button class="link" data-act="togpub" data-id="${esc(l.id)}">${l.pub?'Hide':'Publish'}</button></td></tr>`).join('')}</tbody></table></div></div>`;
+  else if(ATAB==='faculty')body=`<div class="panel"><div class="rhead"><h2 style="margin:0">Faculty (${S.faculty.length})</h2><button class="btn pri" data-act="addfac">+ Add faculty</button></div><div class="scroll"><table class="stack"><thead><tr><th>Name</th><th>Exam</th><th>Subjects</th><th class="num">Courses</th><th></th></tr></thead><tbody>${S.faculty.map(f=>`<tr><td><span class="fac" style="color:var(--ink)">${av(f.name)}<b>${esc(f.name)}</b></span></td><td>${esc(f.cat)}</td><td>${esc(f.subjects)}</td><td class="num">${S.lectures.filter(l=>l.fid===f.id).length}</td><td class="num"><button class="link" data-act="editfac" data-id="${esc(f.id)}">Edit</button></td></tr>`).join('')}</tbody></table></div></div>`;
+  else body=`<div class="panel"><h2>All orders (${S.orders.length})</h2>${ordersTable([...S.orders].reverse())}</div>`;
+  return `<section class="sec wrap"><div class="sh"><div><h2>Admin dashboard</h2><p>Manage faculty, courses and orders.</p></div><button class="btn" data-act="logout">Log out admin</button></div><div class="tabs" role="group" aria-label="Admin sections">${tb('overview','Overview')}${tb('lectures','Courses')}${tb('faculty','Faculty')}${tb('orders','Orders')}</div>${body}</section>`;
+};
+const ordersTable=os=>os.length?`<div class="scroll"><table class="stack"><thead><tr><th>Order</th><th>Student</th><th>Date</th><th class="num">Amount</th><th>Status</th></tr></thead><tbody>${os.map(o=>`<tr><td><b>${esc(o.id)}</b></td><td>${esc(o.name)}</td><td style="white-space:nowrap">${esc(dfmt(o.date))}</td><td class="num">${money(o.amount)}</td><td><span class="st ok">Paid</span></td></tr>`).join('')}</tbody></table></div>`:'<div class="note">No orders yet.</div>';
+
+function render(){
+  const h=location.hash.slice(1)||'home';let v=h,arg='';
+  const m=h.match(/^(lecture|faculty)-(.+)$/);if(m){v=m[1];arg=m[2]}
+  if(!V[v])v='home';
+  for(const a of document.querySelectorAll('.hn a'))a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+  $('#main').innerHTML=V[v](arg);
+  $('#cc').textContent=S.cart.length;
+  $('#acctx').textContent=S.admin?'Admin':S.user?S.user.name.split(' ')[0]:'Log in';
+}
+function go(h){if(location.hash==='#'+h)render();else location.hash=h;scrollTo(0,0)}
+
+function loginForm(role){return `<h2>${role==='admin'?'Admin log in':'Log in or sign up'}</h2><p class="note">${role==='admin'?'Manage faculty, courses and orders.':'Access your courses and order history.'}</p>
+<div class="tabs" style="margin-top:14px" role="group"><button type="button" data-act="lrole" data-val="student" aria-pressed="${role!=='admin'}">Student</button><button type="button" data-act="lrole" data-val="admin" aria-pressed="${role==='admin'}">Admin</button></div>
+<form data-form="login" data-role="${role}"><div class="fg">${role==='admin'?'':'<label class="full">Full name<input name="name" value="Demo Student" autocomplete="off"></label>'}<label class="full">Email<input name="email" type="email" value="${role==='admin'?'admin@demo.in':'student@demo.in'}" autocomplete="off"></label><label class="full">Password<input name="pass" type="password" value="${role==='admin'?'admin123':'demo123'}" autocomplete="off"></label></div>
+<div class="err"></div><div class="hint">Demo accounts are pre-filled. In the full build, passwords are hashed (bcrypt) and sessions use JWT on the Node.js API.</div><div class="acts"><button type="button" class="btn" data-act="close">Cancel</button><button class="btn pri">${role==='admin'?'Log in as admin':'Continue'}</button></div></form>`}
+function payForm(){const items=S.cart.map(lec).filter(Boolean),tot=items.reduce((s,l)=>s+l.price,0);
+  return `<div class="pay"><div class="ph"><div><b>FacultyDekho</b><br><small>Order for ${esc(S.user.email)}</small></div><div style="text-align:right"><small>Amount</small><br><b style="font-size:22px">${money(tot)}</b></div></div>
+  <div class="pm"><div class="note">Razorpay checkout · <b>test mode, simulated</b>. No card or UPI details are collected in this prototype.</div>
+  ${[['upi','UPI (GPay, PhonePe, Paytm)'],['card','Credit / Debit card'],['nb','Netbanking'],['wallet','Wallet']].map((m,i)=>`<label><input type="radio" name="pm" value="${m[0]}"${i?'':' checked'}>${m[1]}</label>`).join('')}</div></div>
+  <div class="acts"><button class="btn" data-act="close">Cancel</button><button class="btn co" data-act="pay">Pay ${money(tot)}</button></div>`}
+function lecForm(l){l=l||{cat:'CA',level:'Inter',lang:'Hinglish',pub:true};return `<h2>${l.id?'Edit course':'Add course'}</h2><form data-form="lec" data-id="${esc(l.id||'')}"><div class="fg">
+<label class="full">Title<input name="title" required value="${esc(l.title||'')}"></label>
+<label>Exam<select name="cat">${Object.keys(CATS).map(k=>`<option${l.cat===k?' selected':''}>${k}</option>`).join('')}</select></label>
+<label>Level<select name="level">${[...new Set(Object.values(CATS).flatMap(c=>c.levels))].map(v=>`<option${l.level===v?' selected':''}>${esc(v)}</option>`).join('')}</select></label>
+<label>Subject (short)<input name="abbr" required value="${esc(l.abbr||'')}"></label>
+<label>Faculty<select name="fid">${S.faculty.map(f=>`<option value="${esc(f.id)}"${l.fid===f.id?' selected':''}>${esc(f.name)}</option>`).join('')}</select></label>
+<label>Price (₹)<input name="price" type="number" min="0" required value="${esc(l.price??'')}"></label>
+<label>MRP (₹)<input name="mrp" type="number" min="0" value="${esc(l.mrp??'')}"></label>
+<label>Hours<input name="hours" type="number" min="1" value="${esc(l.hours??60)}"></label>
+<label>Lectures<input name="count" type="number" min="1" value="${esc(l.count??40)}"></label>
+<label class="full">Language<select name="lang">${['Hindi','English','Hinglish'].map(x=>`<option${l.lang===x?' selected':''}>${x}</option>`).join('')}</select></label></div>
+<div class="err"></div><div class="acts"><button type="button" class="btn" data-act="close">Cancel</button><button class="btn pri">Save course</button></div></form>`}
+function facForm(f){f=f||{cat:'CA',exp:5};return `<h2>${f.id?'Edit faculty':'Add faculty'}</h2><form data-form="fac" data-id="${esc(f.id||'')}"><div class="fg">
+<label class="full">Name<input name="name" required value="${esc(f.name||'')}"></label>
+<label>Exam<select name="cat">${Object.keys(CATS).map(k=>`<option${f.cat===k?' selected':''}>${k}</option>`).join('')}</select></label>
+<label>Years teaching<input name="exp" type="number" min="0" value="${esc(f.exp)}"></label>
+<label class="full">Subjects<input name="subjects" value="${esc(f.subjects||'')}"></label>
+<label class="full">Short bio<textarea name="bio">${esc(f.bio||'')}</textarea></label></div>
+<div class="err"></div><div class="acts"><button type="button" class="btn" data-act="close">Cancel</button><button class="btn pri">Save faculty</button></div></form>`}
+
+function startCheckout(){if(!S.cart.length)return go('cart');if(!S.user){pending='checkout';open(loginForm('student'));return}open(payForm())}
+const A={
+  close,
+  account(){if(S.admin)go('admin');else if(S.user)go('dashboard');else open(loginForm('student'))},
+  login(b){open(loginForm(b.dataset.role||'student'))},
+  lrole(b){const p=pending;open(loginForm(b.dataset.val));pending=p},
+  logout(){S.admin=false;S.user=null;save();go('home');toast('Logged out')},
+  cat(b){Object.assign(F,{cat:b.dataset.cat,level:b.dataset.level||'',q:''});go('browse')},
+  f(b){F[b.dataset.k]=b.dataset.val;if(b.dataset.k==='cat')F.level='';render()},
+  clear(){Object.assign(F,{cat:'',level:'',lang:'',q:'',max:0,sort:'pop'});$('#hq').value='';render()},
+  addcart(b){const id=b.dataset.id;if(S.cart.includes(id))return go('cart');S.cart.push(id);save();render();toast('Added to cart')},
+  buy(b){const id=b.dataset.id;if(!S.cart.includes(id)){S.cart.push(id);save()}render();startCheckout()},
+  rm(b){S.cart=S.cart.filter(x=>x!==b.dataset.id);save();render()},
+  checkout:startCheckout,
+  pay(){const items=S.cart.map(lec).filter(Boolean),tot=items.reduce((s,l)=>s+l.price,0);
+    $('#sheet').innerHTML='<div class="spin"></div><p style="text-align:center" class="note">Confirming payment with Razorpay (simulated)…</p>';
+    setTimeout(()=>{const n=Math.max(1000,...S.orders.map(o=>Number(o.id.slice(3))||0))+1;
+      const o={id:'FD-'+n,date:ymd(TODAY),name:S.user.name,email:S.user.email,items:items.map(l=>l.id),amount:tot,pay:'pay_demo_'+Date.now().toString(36)};
+      S.orders.push(o);for(const l of items)l.sold++;S.cart=[];save();render();
+      $('#sheet').innerHTML=`<div class="okc">✓</div><h2 style="text-align:center">Payment successful</h2><p style="text-align:center" class="note">Order <b>${esc(o.id)}</b> · ${money(o.amount)} · Payment ID <code>${esc(o.pay)}</code><br>A confirmation would be emailed to ${esc(o.email)}.</p><div class="acts" style="justify-content:center"><button class="btn" data-act="close">Keep browsing</button><button class="btn pri" data-act="todash">Go to my dashboard</button></div>`},1300)},
+  todash(){close();go('dashboard')},
+  teach(){open(`<h2>Apply to teach</h2><p class="note">Tell us about yourself and our team will get in touch.</p><form data-form="teach"><div class="fg"><label class="full">Full name<input name="name" required></label><label>Exam<select name="cat">${Object.keys(CATS).map(k=>`<option>${k}</option>`).join('')}</select></label><label>Subjects<input name="subjects"></label></div><div class="err"></div><div class="acts"><button type="button" class="btn" data-act="close">Cancel</button><button class="btn pri">Submit application</button></div></form>`)},
+  atab(b){ATAB=b.dataset.val;render()},
+  addlec(){open(lecForm())},editlec(b){open(lecForm(lec(b.dataset.id)))},
+  togpub(b){const l=lec(b.dataset.id);l.pub=!l.pub;save();render();toast(l.pub?'Course published':'Course hidden from store')},
+  addfac(){open(facForm())},editfac(b){open(facForm(S.faculty.find(f=>f.id===b.dataset.id)))},
+  reset(){S=seed();save();go('home');toast('Demo data reset')}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&A[b.dataset.act]){e.preventDefault();A[b.dataset.act](b)}else if(e.target.id==='modal')close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal').hidden)close()});
+document.addEventListener('change',e=>{const id=e.target.id;if(id==='flang'){F.lang=e.target.value;render()}else if(id==='fmax'){F.max=Number(e.target.value);render()}else if(id==='fsort'){F.sort=e.target.value;render()}});
+document.addEventListener('submit',e=>{
+  e.preventDefault();const f=e.target,d=Object.fromEntries(new FormData(f)),err=t=>{const x=f.querySelector('.err');if(x)x.textContent=t};
+  const k=f.dataset.form;
+  if(k==='search'||k==='search2'){Object.assign(F,{q:(d.q??f.querySelector('input').value).trim(),cat:'',level:''});go('browse')}
+  else if(k==='login'){
+    if(f.dataset.role==='admin'){if(d.email.trim()==='admin@demo.in'&&d.pass==='admin123'){S.admin=true;save();close();go('admin');toast('Welcome, admin')}else err('Use admin@demo.in / admin123 for the demo.')}
+    else{if(!d.name.trim())return err('Please enter your name.');if(!/^\S+@\S+\.\S+$/.test(d.email))return err('Enter a valid email.');if((d.pass||'').length<6)return err('Password must be at least 6 characters.');
+      S.user={name:d.name.trim(),email:d.email.trim().toLowerCase()};save();const p=pending;close();render();toast('Logged in as '+S.user.name);if(p==='checkout')open(payForm())}
+  }else if(k==='lec'){
+    if(!d.title.trim()||!d.abbr.trim())return err('Title and subject are required.');const price=Number(d.price);if(!(price>=0))return err('Enter a valid price.');
+    const rec={title:d.title.trim(),cat:d.cat,level:d.level,abbr:d.abbr.trim(),fid:d.fid,price,mrp:Math.max(price,Number(d.mrp)||price),hours:Number(d.hours)||1,count:Number(d.count)||1,lang:d.lang};
+    if(!CATS[rec.cat].levels.includes(rec.level))return err(`${rec.cat} levels are: ${CATS[rec.cat].levels.join(', ')}.`);
+    const id=f.dataset.id;if(id)Object.assign(lec(id),rec);else S.lectures.unshift({...rec,id:'l'+Date.now(),validity:12,attempt:rec.cat==='CFA'?'2027 exam window':'May / Nov 2027',pub:true,sold:0,desc:`Complete ${rec.cat} ${rec.level} ${rec.abbr} coverage with concept lectures, question practice and revision.`});
+    save();close();render();toast(id?'Course updated':'Course added and published');
+  }else if(k==='fac'){
+    if(!d.name.trim())return err('Name is required.');const id=f.dataset.id,rec={name:d.name.trim(),cat:d.cat,exp:Number(d.exp)||0,subjects:d.subjects,bio:d.bio};
+    if(id)Object.assign(S.faculty.find(x=>x.id===id),rec);else S.faculty.push({...rec,id:'f'+Date.now()});save();close();render();toast(id?'Faculty updated':'Faculty added');
+  }else if(k==='teach'){if(!d.name.trim())return err('Please enter your name.');close();toast('Application received (demo)')}
+});
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+render();
+}
+</script>
+</body>
+</html>

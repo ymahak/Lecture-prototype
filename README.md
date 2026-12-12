@@ -3,6 +3,7 @@
 A clickable concept prototype of an online lecture marketplace for professional-course students, prepared for the FacultyDekho brief. Students browse courses by exam and level, compare faculty, buy through a simulated Razorpay checkout and track their orders. Admins manage faculty, courses and orders.
 
 **Live demo:** https://ymahak.github.io/Lecture-prototype/
+**Project proposal:** https://ymahak.github.io/Lecture-prototype/proposal.html
 
 | Account | Email | Password |
 |---|---|---|

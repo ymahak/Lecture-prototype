@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FacultyDekho proposal</title>
+<meta name="claude:search" content="A visual project proposal for building an online lecture marketplace for CA, CS, CMA and CFA students, with a live clickable prototype, screenshots, a requirement-by-requirement plan, payment flow, a seven-week milestone timeline, handover terms and next steps. Bright cobalt, coral and sun-yellow design like a product launch page. Also known as a freelance project pitch or statement of work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident launch-page pitch; every claim backed by something you can click.
+   IDEA: a product launch page for a product that does not exist yet, except it already half does.
+   PICTURE: the real prototype in a tilted browser frame on a cobalt field, sun-yellow highlights.
+   COLOUR and TYPE: cobalt #2448ff fields, coral #ff6b4a actions, sun #ffd23f highlights; Plus Jakarta Sans + Inter.
+   LAYOUT: hero, proof gallery, brief-to-plan table, payment flow, timeline, handover, why me, next steps. */
+:root{color-scheme:light dark;--bg:light-dark(#f5f7fc,#111318);--panel:light-dark(#fff,#1a1d25);--ink:light-dark(#121a2b,#eef1f8);--mute:light-dark(#5a6478,#9ea6b8);--line:light-dark(#e2e7f1,#2a2f3b);--soft:light-dark(#eef2fd,#20242e);--bl:#2448ff;--bl2:light-dark(#1a37d6,#8da0ff);--co:#ff6b4a;--sun:#ffd23f;--ok:light-dark(#0b7d5a,#52d6a3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.02em}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:14px;font-weight:700;text-decoration:none;white-space:nowrap}
+.btn.co{background:var(--co);color:#fff;box-shadow:0 14px 30px -12px #ff6b4a}
+.btn.gh{border:2px solid #ffffff66;color:#fff}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{.noprint{display:none!important}section{break-inside:avoid}.pb{break-before:page}body{font-size:14px}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(55% 70% at 100% 0%,#ff6b4a66,transparent 65%),radial-gradient(50% 60% at 0% 100%,#6a86ff,transparent 70%),var(--bl);padding:clamp(28px,4vw,48px) 0 clamp(48px,6vw,88px)}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#ffffff22 1.2px,transparent 1.2px);background-size:26px 26px;mask-image:linear-gradient(180deg,#000,transparent 80%)}
+.hero .wrap{position:relative}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;margin-bottom:clamp(28px,5vw,60px);font-size:15px;color:#dfe5ff}
+.logo{display:flex;align-items:center;gap:10px;font:800 21px "Plus Jakarta Sans",sans-serif;color:#fff}
+.logo em{font-style:normal;color:var(--sun)}
+.lm{width:38px;height:38px;border-radius:12px;background:#fff;display:grid;place-items:center}
+.hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.kick{display:inline-flex;align-items:center;gap:8px;background:#ffffff1f;border:1px solid #ffffff33;border-radius:99px;padding:6px 14px;font-weight:600;font-size:14px;margin-bottom:18px}
+.kick i{width:8px;height:8px;border-radius:50%;background:#52f0b0;box-shadow:0 0 0 4px #52f0b033}
+.hero h1{font-size:clamp(38px,5.4vw,66px);font-weight:800}
+.hero h1 span{color:var(--sun)}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);color:#e4e9ff;margin:18px 0 26px;max-width:48ch}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.logins{margin-top:18px;font-size:14px;color:#cfd8ff}.logins code{background:#ffffff1f;border-radius:6px;padding:1px 6px;color:#fff}
+.frame{border-radius:16px;background:#fff;box-shadow:0 50px 90px -30px #000c,0 0 0 1px #ffffff33;overflow:hidden;transform:perspective(1400px) rotateY(-9deg) rotateX(4deg);transition:transform .5s}
+.frame:hover{transform:none}
+.bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#eef1f8}
+.bar i{width:11px;height:11px;border-radius:50%;background:#ff6b4a}.bar i:nth-child(2){background:#ffd23f}.bar i:nth-child(3){background:#2fd39a}
+.bar span{flex:1;margin-left:10px;background:#fff;border-radius:8px;padding:3px 12px;font-size:12px;color:#5a6478;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.frame img{display:block;width:100%;height:auto}
+.stick{position:absolute;right:-6px;bottom:-26px;background:var(--sun);color:#121a2b;border-radius:16px;padding:12px 16px;font:800 15px "Plus Jakarta Sans",sans-serif;transform:rotate(-4deg);box-shadow:0 18px 30px -14px #000a;max-width:220px;line-height:1.25}
+@media(max-width:900px){.hg{grid-template-columns:1fr}.frame{transform:none}.stick{right:8px}}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <div class="top"><span class="logo"><span class="lm"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" fill="none" stroke="#2448ff" stroke-width="2"/><path d="M10.2 9.2v5.6l4.6-2.8z" fill="#ff6b4a"/></svg></span><span>Faculty<em>Dekho</em></span></span><span>Project proposal · prepared for Saurabh Kumar · December 2026</span></div>
+    <div class="hg">
+      <div>
+        <span class="kick"><i></i>Working prototype already live</span>
+        <h1>Your lecture marketplace, <span>already taking shape.</span></h1>
+        <p class="lead">Instead of a slide deck, here's a clickable version of FacultyDekho you can try right now. Below is exactly how I'll turn it into the full product: React, Node.js, MongoDB and live Razorpay payments, in about 7 weeks.</p>
+        <div class="ctas"><a class="btn co" href="https://ymahak.github.io/Lecture-prototype/">Open the live prototype →</a><a class="btn gh noprint" href="#plan">See the plan</a></div>
+        <div class="logins">Student <code>student@demo.in</code> / <code>demo123</code> · Admin <code>admin@demo.in</code> / <code>admin123</code></div>
+      </div>
+      <div style="position:relative">
+        <div class="frame"><div class="bar"><i></i><i></i><i></i><span>ymahak.github.io/Lecture-prototype</span></div><img src="screenshots/home.png" alt="FacultyDekho prototype home page with search, exam categories and trending courses" width="1366" height="860"></div>
+        <div class="stick">Built in a day from your post.</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+.sec{padding-block:clamp(44px,6vw,84px)}
+.eyebrow{color:var(--co);font-weight:700;font-size:15px;margin-bottom:8px}
+.sh{max-width:720px;margin-bottom:28px}.sh h2{font-size:clamp(28px,3.4vw,42px);font-weight:800}.sh p{color:var(--mute);margin:10px 0 0}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:-40px;position:relative}
+.num{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:0 24px 40px -30px #121a2b88}
+.num b{display:block;font:800 clamp(28px,3vw,38px) "Plus Jakarta Sans",sans-serif;color:var(--bl2)}
+.num span{color:var(--mute);font-size:15px}
+.gal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.shot{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.shot img{display:block;width:100%;height:auto;border-bottom:1px solid var(--line)}
+.shot div{padding:14px 16px}.shot b{font:700 17px "Plus Jakarta Sans",sans-serif}.shot p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.s1{grid-column:span 7}.s2{grid-column:span 5}.s3{grid-column:span 5}.s4{grid-column:span 7}
+.phone{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;margin-top:16px;background:linear-gradient(135deg,var(--soft),var(--panel));border:1px solid var(--line);border-radius:22px;padding:24px}
+.phone img{width:200px;border-radius:26px;border:8px solid #121a2b;display:block;box-shadow:0 30px 50px -25px #121a2b99}
+.phone h3{font-size:24px;font-weight:800}.phone p{color:var(--mute);margin:8px 0 0}
+@media(max-width:860px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.gal>*{grid-column:1/-1}.phone{grid-template-columns:1fr}.phone img{width:160px}}
+</style>
+<div class="wrap"><div class="nums">
+  <div class="num"><b>4</b><span>exams: CA, CS, CMA, CFA</span></div>
+  <div class="num"><b>2</b><span>portals: student and admin</span></div>
+  <div class="num"><b>~7</b><span>weeks to launch</span></div>
+  <div class="num"><b>100%</b><span>source code handed over</span></div>
+</div></div>
+
+<section class="sec wrap" id="demo">
+  <div class="sh"><div class="eyebrow">See it first</div><h2>Every screen your brief asked for, ready to click through.</h2><p>Sample faculty and prices; payments are simulated in the prototype. The layout, flows and admin tools are what you'll get, connected to a real backend.</p></div>
+  <div class="gal">
+    <figure class="shot s1" style="margin:0"><img src="screenshots/course.png" alt="Course detail page with price, discount and buy box" loading="lazy"><div><b>Course pages that sell</b><p>Faculty, hours, language, attempt, inclusions and a clear buy box with MRP and discount.</p></div></figure>
+    <figure class="shot s2" style="margin:0"><img src="screenshots/checkout.png" alt="Checkout with UPI, card, netbanking and wallet options" loading="lazy"><div><b>Razorpay checkout</b><p>UPI, cards, netbanking and wallets, followed by instant payment confirmation.</p></div></figure>
+    <figure class="shot s3" style="margin:0"><img src="screenshots/mobile.png" alt="Mobile home page" loading="lazy" style="max-height:340px;object-fit:cover;object-position:top"><div><b>Mobile-first</b><p>Most students will buy from their phones, so every page is designed for small screens first.</p></div></figure>
+    <figure class="shot s4" style="margin:0"><img src="screenshots/admin.png" alt="Admin dashboard with revenue, orders and revenue by exam" loading="lazy"><div><b>Admin dashboard</b><p>Revenue, orders and students at a glance; manage faculty, courses and orders.</p></div></figure>
+  </div>
+</section>
+
+<style>
+.req{width:100%;border-collapse:separate;border-spacing:0;background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.req th{background:var(--bl);color:#fff;text-align:left;font-size:14px;padding:14px 18px;font-weight:700}
+.req td{padding:16px 18px;border-top:1px solid var(--line);vertical-align:top;font-size:16px}
+.req td:first-child{font-weight:700;font-family:"Plus Jakarta Sans",sans-serif;white-space:nowrap}
+.req ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.req li::before{content:"✓";color:var(--ok);font-weight:800;margin-right:8px}
+.req .add li::before{content:"+";color:var(--co)}
+.out{margin-top:14px;color:var(--mute);font-size:15px}
+@media(max-width:760px){.req,.req tbody,.req tr,.req td{display:block}.req thead{display:none}.req tr{border-top:1px solid var(--line);padding:6px 0}.req td{border:0;padding:8px 18px}.req td::before{content:attr(data-l);display:block;font-size:13px;color:var(--mute);font-weight:600;margin-bottom:4px}}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:26px;counter-reset:f}
+.fs{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 16px 16px}
+.fs::before{counter-increment:f;content:counter(f);display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--soft);color:var(--bl2);font:800 16px "Plus Jakarta Sans",sans-serif;margin-bottom:10px}
+.fs:not(:last-child)::after{content:"";position:absolute;right:-10px;top:34px;width:10px;height:2px;background:var(--co)}
+.fs b{display:block;font:700 16px "Plus Jakarta Sans",sans-serif}.fs span{display:block;color:var(--mute);font-size:14px;margin-top:4px}
+.fs.k{background:var(--bl);border-color:var(--bl);color:#fff}.fs.k span{color:#dfe5ff}.fs.k::before{background:#ffffff26;color:#fff}
+@media(max-width:860px){.flow{grid-template-columns:1fr}.fs:not(:last-child)::after{right:auto;left:32px;top:auto;bottom:-10px;width:2px;height:10px}}
+</style>
+<section class="sec" id="plan" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap">
+  <div class="sh"><div class="eyebrow">Your brief → my plan</div><h2>Each requirement, what's already in the prototype, and what the full build adds.</h2></div>
+  <div class="scroll"><table class="req"><thead><tr><th>Requirement</th><th>In the prototype today</th><th>Added in the full build</th></tr></thead><tbody>
+    <tr><td data-l="Requirement">Categories &amp; catalog</td><td data-l="In the prototype today"><ul><li>CA, CS, CMA, CFA with every level</li><li>Faculty profiles and course listings</li><li>Search, filters (exam, level, language, price) and sorting</li></ul></td><td data-l="Added in the full build" class="add"><ul><li>Data served from MongoDB through a REST API</li><li>Admin-managed categories and pricing</li><li>SEO-friendly course and faculty URLs</li></ul></td></tr>
+    <tr><td data-l="Requirement">Student portal</td><td data-l="In the prototype today"><ul><li>Registration, login and dashboard</li><li>Cart, buy now and order history</li><li>Payment confirmation screen</li></ul></td><td data-l="Added in the full build" class="add"><ul><li>Secure accounts (bcrypt + JWT), password reset</li><li>Order confirmation emails</li><li>Downloadable invoices</li></ul></td></tr>
+    <tr><td data-l="Requirement">Admin dashboard</td><td data-l="In the prototype today"><ul><li>Revenue, orders and student overview</li><li>Add, edit, publish or hide courses</li><li>Manage faculty and view all orders</li></ul></td><td data-l="Added in the full build" class="add"><ul><li>Role-protected admin routes</li><li>Image uploads for faculty and course banners</li><li>Order export to CSV</li></ul></td></tr>
+    <tr><td data-l="Requirement">Payments</td><td data-l="In the prototype today"><ul><li>Full checkout flow (simulated)</li></ul></td><td data-l="Added in the full build" class="add"><ul><li>Live Razorpay Orders API and Checkout</li><li>Server-side signature verification and webhooks</li><li>Razorpay account in your name, test mode first</li></ul></td></tr>
+    <tr><td data-l="Requirement">Testing, deployment &amp; handover</td><td data-l="In the prototype today"><ul><li>Responsive on desktop and phone</li></ul></td><td data-l="Added in the full build" class="add"><ul><li>Tested end to end, including payment edge cases</li><li>Deployed on your domain</li><li>Complete source code, setup guide and admin guide</li></ul></td></tr>
+  </tbody></table></div>
+  <p class="out">Not included, as your post specified: video hosting, streaming, live classes and LMS features.</p>
+  <h3 style="font-size:24px;font-weight:800;margin-top:44px">How a payment will work</h3>
+  <div class="flow"><div class="fs"><b>Student clicks Pay</b><span>Cart total is checked on the server, never trusted from the browser</span></div><div class="fs"><b>Order created</b><span>Node.js API creates a Razorpay order</span></div><div class="fs k"><b>Razorpay Checkout</b><span>UPI, cards, netbanking or wallets</span></div><div class="fs"><b>Signature verified</b><span>Server confirms the payment is genuine, with a webhook as backup</span></div><div class="fs"><b>Course unlocked</b><span>Order saved, dashboard updated, email sent</span></div></div>
+</div></section>
+
+<style>
+.tl{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px}
+.weeks{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;font-size:13px;color:var(--mute);font-weight:600;margin-bottom:10px}
+.lane{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.lane div{border-radius:14px;padding:12px 14px;color:#fff;min-height:74px}
+.lane b{display:block;font:800 16px "Plus Jakarta Sans",sans-serif}.lane span{font-size:14px;opacity:.92}
+.m1{grid-column:1/3;background:linear-gradient(135deg,#2448ff,#5b7bff)}.m2{grid-column:3/5;background:linear-gradient(135deg,#f0532f,#ff9a6b)}.m3{grid-column:5/7;background:linear-gradient(135deg,#0b8a78,#36c4aa)}.m4{grid-column:7/8;background:linear-gradient(135deg,#7a4fd6,#a98bff)}
+.ms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.mc{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.mc small{color:var(--co);font-weight:700}.mc h3{font-size:20px;font-weight:800;margin:4px 0 10px}
+.mc ul{margin:0;padding-left:18px;color:var(--mute);font-size:15px;display:grid;gap:4px}
+@media(max-width:860px){.weeks{display:none}.lane{grid-template-columns:1fr}.lane div{grid-column:auto!important}.ms{grid-template-columns:1fr}}
+</style>
+<section class="sec wrap pb" id="timeline">
+  <div class="sh"><div class="eyebrow">Timeline</div><h2>Launch-ready in about 7 weeks, inside your 5–8 week window.</h2><p>Three milestones, each one demoed to you on a live link before we move on.</p></div>
+  <div class="tl"><div class="weeks"><span>Week 1</span><span>Week 2</span><span>Week 3</span><span>Week 4</span><span>Week 5</span><span>Week 6</span><span>Week 7</span></div>
+    <div class="lane"><div class="m1"><b>Milestone 1</b><span>Catalog &amp; design</span></div><div class="m2"><b>Milestone 2</b><span>Students &amp; Razorpay</span></div><div class="m3"><b>Milestone 3</b><span>Admin &amp; launch</span></div><div class="m4"><b>Handover</b><span>Docs &amp; support</span></div></div></div>
+  <div class="ms">
+    <div class="mc"><small>Weeks 1–2</small><h3>Catalog &amp; design</h3><ul><li>FacultyDekho branding and design system</li><li>Categories, levels, course listings</li><li>Faculty profiles, search and filters</li></ul></div>
+    <div class="mc"><small>Weeks 3–4</small><h3>Students &amp; payments</h3><ul><li>Registration, login, student dashboard</li><li>Cart and live Razorpay checkout</li><li>Order history and confirmation emails</li></ul></div>
+    <div class="mc"><small>Weeks 5–7</small><h3>Admin, testing &amp; launch</h3><ul><li>Admin dashboard: faculty, courses, orders</li><li>Full testing and deployment</li><li>Source code handover and guides</li></ul></div>
+  </div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,2.6vw,30px)}
+.card h3{font-size:24px;font-weight:800;margin-bottom:14px}
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.ticks li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start}
+.ticks li::before{content:"✓";display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok);font-weight:800}
+.ticks b{font-weight:700}.ticks span{display:block;color:var(--mute);font-size:15px}
+.me{background:radial-gradient(60% 80% at 100% 0%,#ff6b4a40,transparent 70%),#121a2b;color:#fff;border:0}
+.me .ticks li::before{background:#ffd23f26;color:var(--sun)}.me .ticks span{color:#b9c2da}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.stack span{border:1px solid #ffffff33;border-radius:99px;padding:5px 12px;font-size:14px;font-weight:600}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+</style>
+<section class="sec wrap" style="padding-top:0">
+  <div class="two">
+    <div class="card"><div class="eyebrow">What you get</div><h3>Everything you need to own and run it</h3><ul class="ticks">
+      <li><div><b>Complete source code</b><span>Frontend and backend in your GitHub account</span></div></li>
+      <li><div><b>Live deployment</b><span>On your domain, with Razorpay live keys in your account</span></div></li>
+      <li><div><b>Setup and admin guides</b><span>How to run it, and how your team manages courses and orders</span></div></li>
+      <li><div><b>2 weeks of bug-fix support</b><span>After launch, at no extra cost</span></div></li>
+      <li><div><b>Weekly progress links</b><span>See every milestone working before approving it</span></div></li></ul></div>
+    <div class="card me"><div class="eyebrow" style="color:var(--sun)">Why me</div><h3>Mahak Yadav, full-stack developer</h3><ul class="ticks">
+      <li><div><b>Payment gateway shipped to production</b><span>Integrated end to end in a live Android and iOS app at Ivory</span></div></li>
+      <li><div><b>MERN products built from scratch</b><span>React UI, Express REST APIs and MongoDB data layers</span></div></li>
+      <li><div><b>Fast, AI-assisted delivery</b><span>Claude and Cursor in my daily workflow; this prototype took a day</span></div></li>
+      <li><div><b>Product mindset</b><span>Every decision weighed by its impact on students and your team</span></div></li></ul>
+      <div class="stack"><span>React.js</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>Razorpay</span><span>JWT</span><span>Tailwind</span><span>React Native</span></div></div>
+  </div>
+</section>
+
+<style>
+.inv{border-radius:26px;padding:clamp(26px,4vw,48px);background:linear-gradient(135deg,var(--sun),#ffe680);color:#121a2b;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center}
+.inv h2{font-size:clamp(28px,3.2vw,40px);font-weight:800}.inv p{margin:10px 0 0;color:#3a3f4d}
+.terms{background:#ffffffb3;border-radius:18px;padding:18px 20px;display:grid;gap:10px;font-size:15px}
+.terms div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px}
+.terms i{font-style:normal;font-weight:800;color:var(--bl)}
+@media(max-width:860px){.inv{grid-template-columns:1fr}}
+.next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.nx{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.nx b{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--bl);color:#fff;font:800 18px "Plus Jakarta Sans",sans-serif;margin-bottom:12px}
+.nx h3{font-size:19px;font-weight:800}.nx p{margin:6px 0 0;color:var(--mute);font-size:15px}
+@media(max-width:860px){.next{grid-template-columns:1fr}}
+.end{margin-top:44px;border-radius:26px;padding:clamp(28px,4vw,52px);color:#fff;text-align:center;background:radial-gradient(60% 90% at 50% 0%,#ff6b4a55,transparent 70%),var(--bl)}
+.end h2{font-size:clamp(30px,4vw,48px);font-weight:800}.end p{color:#dfe5ff;margin:12px auto 24px;max-width:52ch}
+.contact{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin-top:22px;font-size:15px;color:#e4e9ff}
+.contact a{color:#fff;font-weight:600}
+</style>
+<section class="sec wrap" style="padding-top:0" id="next">
+  <div class="inv"><div><div class="eyebrow" style="color:#c2410c">Investment</div><h2>A fixed price for the agreed scope, paid in milestones.</h2><p>Share your budget range and I'll confirm a fixed quote that fits it. If anything needs trimming, I'll tell you which features to keep or move to a second phase.</p></div>
+    <div class="terms"><div><i>1</i><span>Fixed price for the agreed scope, with no hourly surprises</span></div><div><i>2</i><span>Paid in three milestones, each after you've seen it working</span></div><div><i>3</i><span>Full source code handed over with the final milestone</span></div><div><i>4</i><span>Razorpay and hosting accounts stay in your name</span></div></div></div>
+  <div class="next"><div class="nx"><b>1</b><h3>Share your budget</h3><p>Reply on WhatsApp with your budget range and any design preferences.</p></div><div class="nx"><b>2</b><h3>Confirm the scope</h3><p>I'll send a fixed quote and a one-page scope for you to approve.</p></div><div class="nx"><b>3</b><h3>Kick off</h3><p>Milestone 1 starts right away, with your first progress link within a week.</p></div></div>
+  <div class="end"><h2>Let's build FacultyDekho.</h2><p>The prototype shows how it will work. Reply with your budget and I'll send the fixed quote.</p><a class="btn co" href="https://ymahak.github.io/Lecture-prototype/" style="background:#fff;color:var(--bl)">Try the prototype again →</a>
+    <div class="contact"><span>Mahak Yadav</span><span>WhatsApp +91 98177 48915</span><a href="mailto:mehakyadav1502@gmail.com">mehakyadav1502@gmail.com</a><a href="https://github.com/ymahak">github.com/ymahak</a><a href="https://linkedin.com/in/mahak-yadav-y">LinkedIn</a></div></div>
+</section>
+</body>
+</html>
